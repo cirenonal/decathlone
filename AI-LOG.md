@@ -70,3 +70,4 @@ Firebase bu turda denenmedi; `.env` anahtarları yoktu.
 ## 15. Yeni özellikler (Claude)
 
 - Firebase giriş, kayıt ve şifre sıfırlama hataları Türkçe gösterilir (`utils/authError.ts`). Gerçek Firebase ile denenmedi.
+- Ödemede kart numarası (Luhn), son kullanma tarihi ve CVC doğrulanır (`utils/card.ts`).

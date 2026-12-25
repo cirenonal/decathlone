@@ -66,9 +66,12 @@ function nextFromDelivery() {
 
 function nextFromPayment() {
   error.value =
-    validateField(form.cardNumber, { required: true, minLength: 12 }, 'Kart numarası') ||
+    validateField(form.cardNumber, { required: true }, 'Kart numarası') ||
+    (isValidCardNumber(form.cardNumber) ? '' : 'Geçerli bir kart numarası girin.') ||
     validateField(form.cardExpiry, { required: true }, 'Son kullanma') ||
-    validateField(form.cardCvc, { required: true, minLength: 3 }, 'CVC')
+    (isValidCardExpiry(form.cardExpiry) ? '' : 'Son kullanma tarihi geçersiz veya geçmiş. AA/YY biçiminde girin.') ||
+    validateField(form.cardCvc, { required: true }, 'CVC') ||
+    (isValidCardCvc(form.cardCvc) ? '' : 'CVC 3 veya 4 rakam olmalı.')
   if (error.value) return
   step.value = 3
 }
@@ -128,10 +131,10 @@ async function placeOrder() {
 
         <div v-else-if="step === 2">
           <h2>Ödeme (simülasyon)</h2>
-          <FormField label="Kart numarası"><BaseInput v-model="form.cardNumber" /></FormField>
+          <FormField label="Kart numarası"><BaseInput v-model="form.cardNumber" placeholder="4242 4242 4242 4242" /></FormField>
           <div class="row">
-            <FormField label="AA/YY"><BaseInput v-model="form.cardExpiry" /></FormField>
-            <FormField label="CVC"><BaseInput v-model="form.cardCvc" /></FormField>
+            <FormField label="AA/YY"><BaseInput v-model="form.cardExpiry" placeholder="12/30" /></FormField>
+            <FormField label="CVC"><BaseInput v-model="form.cardCvc" placeholder="123" /></FormField>
           </div>
           <BaseButton type="button" variant="secondary" @click="step = 1">Geri</BaseButton>
           <BaseButton type="button" @click="nextFromPayment">Özeti gör</BaseButton>
