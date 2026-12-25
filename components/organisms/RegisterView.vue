@@ -25,7 +25,7 @@ async function submit() {
     await auth.register(form)
     router.push('/hesabim')
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Kayıt başarısız.'
+    error.value = authErrorMessage(e, 'Kayıt başarısız.')
   }
 }
 </script>

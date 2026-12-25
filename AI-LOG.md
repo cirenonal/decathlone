@@ -66,3 +66,7 @@ Uygulama demo depoyla tarayıcıda denendi: misafir sepeti, giriş, ödeme, sipa
 - Ürünsüz `/r/` adresi, İngilizce sipariş durumu, katalog adlarındaki boşluklar
 
 Firebase bu turda denenmedi; `.env` anahtarları yoktu.
+
+## 15. Yeni özellikler (Claude)
+
+- Firebase giriş, kayıt ve şifre sıfırlama hataları Türkçe gösterilir (`utils/authError.ts`). Gerçek Firebase ile denenmedi.

@@ -16,7 +16,7 @@ async function submit() {
     }
     sent.value = true
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'İstek gönderilemedi.'
+    error.value = authErrorMessage(e, 'İstek gönderilemedi.')
   }
 }
 </script>

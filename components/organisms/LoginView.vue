@@ -17,7 +17,7 @@ async function submit() {
     const redirect = String(useRoute().query.redirect || '/hesabim')
     router.push(redirect)
   } catch (e) {
-    error.value = e instanceof Error ? e.message : 'Giriş başarısız.'
+    error.value = authErrorMessage(e, 'Giriş başarısız.')
   }
 }
 </script>
