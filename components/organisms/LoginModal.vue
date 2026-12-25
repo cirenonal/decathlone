@@ -1,5 +1,12 @@
 <script setup lang="ts">
 const ui = useUiStore()
+
+useEscapeKey(
+  () => ui.loginModalOpen,
+  () => {
+    ui.loginModalOpen = false
+  },
+)
 </script>
 
 <template>

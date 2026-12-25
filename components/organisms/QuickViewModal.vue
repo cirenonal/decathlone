@@ -28,6 +28,13 @@ async function addToCart() {
   }
 }
 
+useEscapeKey(
+  () => Boolean(ui.quickViewSlug),
+  () => {
+    ui.quickViewSlug = null
+  },
+)
+
 watch(
   () => ui.quickViewSlug,
   async (slug) => {

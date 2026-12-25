@@ -90,3 +90,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Ürün kartlarına favori düğmesi eklendi; giriş yapılmamışsa giriş penceresi açılır.
 - Hızlı bakıştan renk ve beden seçilip sepete ürün eklenebilir.
 - Kart numarası yazılırken dörderli gruplanır.
+- Giriş ve hızlı bakış pencereleri Esc ile kapanır.
