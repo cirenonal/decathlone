@@ -53,3 +53,16 @@ SQLite dosyası ve kullanılmayan `client/` / `server/` klasörleri çalışma a
 ## 13. Firestore kuralları
 
 Kurallar yayınlandıktan sonra test hesabıyla profil, sepet, favori, adres, sipariş ve yorum yazıldı. Sayfa yenilemesinden sonra kayıtlar durdu. `firestore.rules` kullanıcıyı yalnızca kendi belgelerine bağlar.
+
+## 14. Son kontrol ve düzeltmeler (Claude)
+
+Uygulama demo depoyla tarayıcıda denendi: misafir sepeti, giriş, ödeme, sipariş, favori ve çıkış. Bulunan hatalar düzeltildi:
+
+- Girişte misafir sepetinin kaybolması (demo depo)
+- Çıkıştan sonra sepet ve favorilerin ekranda kalması
+- Ürün sayfasında ve girişli kullanıcıda hydration uyumsuzluğu
+- Mobil başlığın içerikle çakışması
+- Git LFS yüzünden yazı tiplerinin yüklenmemesi
+- Ürünsüz `/r/` adresi, İngilizce sipariş durumu, katalog adlarındaki boşluklar
+
+Firebase bu turda denenmedi; `.env` anahtarları yoktu.
