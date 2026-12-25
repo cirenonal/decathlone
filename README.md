@@ -33,7 +33,7 @@ Anahtarlar boşsa uygulama yerel demo depoyu kullanır. Demo hesap: `demo@decath
 | `npm run dev` | API + Nuxt |
 | `npm run api` | Yalnızca katalog API |
 | `npm run typecheck` | `nuxt typecheck` |
-| `npm test` | Kart, sepet ve sipariş testleri (Vitest) |
+| `npm test` | Sepet, sipariş, hesap ve katalog API testleri (Vitest) |
 | `npm run build` | Üretim derlemesi (API’yi geçici başlatır) |
 | `npm run generate` | Statik üretim (API’yi geçici başlatır) |
 

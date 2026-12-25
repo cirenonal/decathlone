@@ -7,7 +7,7 @@ export default defineConfig({
   },
   define: { 'import.meta.client': 'true' },
   test: {
-    include: ['tests/**/*.test.ts'],
+    include: ['tests/**/*.test.{ts,js}'],
     setupFiles: ['tests/setup.ts'],
   },
 })
