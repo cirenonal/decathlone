@@ -96,3 +96,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Katalog API’sinin filtre, sıralama ve sayfalama testleri yazıldı.
 - Sipariş özetinde satır toplamı gösterilir.
 - Sipariş kaydedilirken onay düğmesi kapanır.
+- Sipariş yalnızca sahibine açılır.

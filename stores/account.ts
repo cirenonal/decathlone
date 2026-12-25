@@ -89,14 +89,7 @@ export const useAccountStore = defineStore('account', {
     },
     async getOrder(orderNumber: string) {
       await this.fetchOrders()
-      const found = this.orders.find((o) => o.orderNumber === orderNumber)
-      if (found) return found
-      const { $firebaseEnabled, $firestore } = useNuxtApp()
-      if ($firebaseEnabled && $firestore) {
-        const snap = await getDoc(doc($firestore, 'orders', orderNumber))
-        return snap.exists() ? (snap.data() as Order) : null
-      }
-      return readDemoDb().orders.find((o) => o.orderNumber === orderNumber) || null
+      return this.orders.find((o) => o.orderNumber === orderNumber) || null
     },
     async placeOrder(payload: {
       deliveryType: 'home' | 'store'

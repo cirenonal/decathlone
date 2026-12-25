@@ -66,6 +66,7 @@ describe('sipariş', () => {
     const order = await account.placeOrder(payload)
     await account.fetchOrders()
     expect(account.orders.map((o) => o.orderNumber)).toEqual([order.orderNumber])
+    expect(await account.getOrder(order.orderNumber)).toMatchObject({ userId: 'demo-user' })
 
     await auth.logout()
     await auth.register({
@@ -77,6 +78,7 @@ describe('sipariş', () => {
     })
     await account.fetchOrders()
     expect(account.orders).toEqual([])
+    expect(await account.getOrder(order.orderNumber)).toBeNull()
   })
 
   it('sipariş durumunu Türkçe gösterir', () => {
