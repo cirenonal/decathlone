@@ -81,7 +81,7 @@ const breadcrumbs = computed(() => {
   if (p.categorySlug) {
     crumbs.push({
       label: prettyTitle(p.categoryName || p.categorySlug),
-      to: p.sportSlug ? `/spor/${p.sportSlug}` : `/kategori/${p.categorySlug}`,
+      to: `/kategori/${p.categorySlug}`,
     })
   }
   return crumbs
