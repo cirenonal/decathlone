@@ -9,7 +9,7 @@ defineProps<{ items: CartItem[]; subtotalLabel: string }>()
     <h2>Sipariş özeti</h2>
     <ul>
       <li v-for="item in items" :key="item.id">
-        {{ item.name }} × {{ item.quantity }} — {{ item.priceLabel }}
+        {{ item.name }} × {{ item.quantity }} — {{ formatTry(item.priceKurus * item.quantity) }}
       </li>
     </ul>
     <p><strong>Ara toplam: {{ subtotalLabel }}</strong></p>
