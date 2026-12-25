@@ -3,7 +3,7 @@ defineProps<{ items: Array<{ label: string; to?: string }> }>()
 </script>
 
 <template>
-  <nav class="crumb" aria-label="Breadcrumb">
+  <nav class="crumb" aria-label="Sayfa yolu">
     <template v-for="(item, i) in items" :key="item.label">
       <NuxtLink v-if="item.to" :to="item.to">{{ item.label }}</NuxtLink>
       <span v-else>{{ item.label }}</span>

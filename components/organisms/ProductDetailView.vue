@@ -268,7 +268,7 @@ watch(() => props.slug, load)
     <PageState :error="loadError || 'Ürün bulunamadı.'" />
   </div>
   <div v-else-if="product" class="container pdp">
-    <nav v-if="breadcrumbs.length" class="pdp__crumbs" aria-label="Breadcrumb">
+    <nav v-if="breadcrumbs.length" class="pdp__crumbs" aria-label="Sayfa yolu">
       <ol>
         <li v-for="(crumb, i) in breadcrumbs" :key="crumb.label">
           <NuxtLink :to="crumb.to">{{ crumb.label }}</NuxtLink>
@@ -383,7 +383,7 @@ watch(() => props.slug, load)
         </div>
 
         <div class="buy__qty" role="group" aria-label="Ürün miktarı">
-          <button type="button" :disabled="qty <= 1" aria-label="Decrease value" @click="bumpQty(-1)">
+          <button type="button" :disabled="qty <= 1" aria-label="Adedi azalt" @click="bumpQty(-1)">
             −
           </button>
           <input
@@ -397,7 +397,7 @@ watch(() => props.slug, load)
           <button
             type="button"
             :disabled="qty >= maxQty"
-            aria-label="Increase value"
+            aria-label="Adedi artır"
             @click="bumpQty(1)"
           >
             +

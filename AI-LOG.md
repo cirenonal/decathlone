@@ -91,3 +91,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Hızlı bakıştan renk ve beden seçilip sepete ürün eklenebilir.
 - Kart numarası yazılırken dörderli gruplanır.
 - Giriş ve hızlı bakış pencereleri Esc ile kapanır.
+- Adet düğmeleri ve sayfa yolu etiketleri Türkçeleştirildi.

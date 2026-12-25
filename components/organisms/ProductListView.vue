@@ -225,7 +225,7 @@ watch(
 
 <template>
   <div class="container plp">
-    <nav class="crumb" aria-label="Breadcrumb">
+    <nav class="crumb" aria-label="Sayfa yolu">
       <template v-if="mode === 'deals'">
         <template v-if="slug">
           <NuxtLink to="/deals">Fırsatlar</NuxtLink>
