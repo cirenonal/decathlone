@@ -143,16 +143,18 @@ export const useAccountStore = defineStore('account', {
       await cart.clear()
       return order
     },
-    async fetchReviews(productSlug?: string) {
+    async fetchReviews(filter: { productSlug: string } | { userId: string }) {
+      const [field, value] =
+        'productSlug' in filter
+          ? (['productSlug', filter.productSlug] as const)
+          : (['userId', filter.userId] as const)
       const { $firebaseEnabled, $firestore } = useNuxtApp()
       if ($firebaseEnabled && $firestore) {
-        const snap = await getDocs(collection($firestore, 'reviews'))
-        const all = snap.docs.map((d) => d.data() as Review)
-        this.reviews = productSlug ? all.filter((r) => r.productSlug === productSlug) : all
+        const snap = await getDocs(query(collection($firestore, 'reviews'), where(field, '==', value)))
+        this.reviews = snap.docs.map((d) => d.data() as Review)
         return this.reviews
       }
-      const all = readDemoDb().reviews
-      this.reviews = productSlug ? all.filter((r) => r.productSlug === productSlug) : all
+      this.reviews = readDemoDb().reviews.filter((r) => r[field] === value)
       return this.reviews
     },
     async addReview(input: Omit<Review, 'id' | 'createdAt' | 'userId' | 'author'>) {

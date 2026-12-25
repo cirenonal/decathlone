@@ -6,7 +6,7 @@ const loadError = ref('')
 
 onMounted(async () => {
   try {
-    await account.fetchReviews()
+    if (auth.user) await account.fetchReviews({ userId: auth.user.uid })
   } catch (e) {
     loadError.value = e instanceof Error ? e.message : 'Yorumlar yüklenemedi.'
   } finally {

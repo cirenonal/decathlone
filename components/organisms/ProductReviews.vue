@@ -10,7 +10,7 @@ const form = reactive({ rating: 5, title: '', body: '' })
 
 onMounted(async () => {
   try {
-    await account.fetchReviews(props.productSlug)
+    await account.fetchReviews({ productSlug: props.productSlug })
   } catch (e) {
     loadError.value = e instanceof Error ? e.message : 'Yorumlar yüklenemedi.'
   } finally {

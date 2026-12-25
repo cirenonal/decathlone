@@ -92,3 +92,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Kart numarası yazılırken dörderli gruplanır.
 - Giriş ve hızlı bakış pencereleri Esc ile kapanır.
 - Adet düğmeleri ve sayfa yolu etiketleri Türkçeleştirildi.
+- Yorumlar Firestore’dan ürüne veya kullanıcıya göre sorgulanır. Gerçek Firebase ile denenmedi.
