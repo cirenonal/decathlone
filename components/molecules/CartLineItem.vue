@@ -15,7 +15,7 @@ const emit = defineEmits<{
     <img :src="item.imageUrl" :alt="item.name" width="96" height="96" />
     <div class="line__info">
       <h3>{{ item.name }}</h3>
-      <p>{{ item.color }} / {{ item.size }}</p>
+      <p>{{ formatVariantOption(item.color) }}, {{ formatVariantOption(item.size) }}</p>
       <PriceTag :price-label="item.priceLabel" />
       <div class="line__actions">
         <label>

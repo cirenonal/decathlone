@@ -145,12 +145,6 @@ function prettyTitle(value: string | null | undefined) {
   return String(value).replace(/_/g, ' ').replace(/\s+/g, ' ').trim()
 }
 
-function formatOption(value: string) {
-  if (!value) return ''
-  if (value === 'NO SIZE') return 'NO SIZE'
-  return String(value).replace(/_/g, ' / ')
-}
-
 function selectImage(index: number) {
   activeImage.value = index
 }
@@ -357,7 +351,7 @@ watch(() => props.slug, load)
         <div class="buy__options">
           <p class="buy__option">
             <span class="buy__option-label">Renk</span>
-            <span class="buy__option-value">{{ formatOption(color) }}</span>
+            <span class="buy__option-value">{{ formatVariantOption(color) }}</span>
           </p>
           <div v-if="product.colors.length > 1" class="chips">
             <button
@@ -367,13 +361,13 @@ watch(() => props.slug, load)
               :class="{ active: color === c }"
               @click="color = c"
             >
-              {{ formatOption(c) }}
+              {{ formatVariantOption(c) }}
             </button>
           </div>
 
           <p class="buy__option">
             <span class="buy__option-label">Beden</span>
-            <span class="buy__option-value">{{ formatOption(size) }}</span>
+            <span class="buy__option-value">{{ formatVariantOption(size) }}</span>
           </p>
           <div v-if="product.sizes.length > 1" class="chips">
             <button
@@ -383,7 +377,7 @@ watch(() => props.slug, load)
               :class="{ active: size === s }"
               @click="size = s"
             >
-              {{ formatOption(s) }}
+              {{ formatVariantOption(s) }}
             </button>
           </div>
         </div>

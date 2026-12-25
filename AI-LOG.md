@@ -85,3 +85,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 
 - Yeni varsayılan adres eskisinin yerini alır.
 - Siparişler en yeniden eskiye sıralanır.
+- Sepet ve siparişteki alt çizgili renk adları düzeltildi.

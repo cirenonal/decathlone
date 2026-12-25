@@ -35,7 +35,7 @@ watch(
         <p>Toplam: {{ order.totalLabel }}</p>
         <ul>
           <li v-for="(item, i) in order.items" :key="i">
-            {{ item.productName }} ({{ item.color }}/{{ item.size }}) × {{ item.quantity }}
+            {{ item.productName }} ({{ formatVariantOption(item.color) }}, {{ formatVariantOption(item.size) }}) × {{ item.quantity }}
           </li>
         </ul>
         <NuxtLink to="/tum-urunler"><BaseButton>Alışverişe devam</BaseButton></NuxtLink>
