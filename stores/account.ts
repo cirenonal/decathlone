@@ -40,7 +40,10 @@ export const useAccountStore = defineStore('account', {
         line1: input.line1,
         isDefault: input.isDefault,
       }
-      const next = [...this.addresses.filter((a) => a.id !== item.id), item]
+      const others = this.addresses
+        .filter((a) => a.id !== item.id)
+        .map((a) => (item.isDefault ? { ...a, isDefault: false } : a))
+      const next = [...others, item]
       this.addresses = next
       const { $firebaseEnabled, $firestore } = useNuxtApp()
       if ($firebaseEnabled && $firestore) {

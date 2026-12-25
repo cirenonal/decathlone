@@ -80,3 +80,7 @@ Vitest ile kart kontrolü, sepet, oturum ve sipariş için testler yazıldı (`n
 ## 17. Stok sınırı (Claude)
 
 Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet değişikliği ve sepet birleştirme stokla sınırlanır.
+
+## 18. İyileştirmeler (Claude)
+
+- Yeni varsayılan adres eskisinin yerini alır.
