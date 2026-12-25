@@ -12,6 +12,7 @@ const error = ref('')
 const loading = ref(true)
 const loadError = ref('')
 const step = ref(1)
+const submitting = ref(false)
 const form = reactive({
   deliveryType: 'home' as 'home' | 'store',
   paymentMethod: 'card',
@@ -86,6 +87,8 @@ function nextFromPayment() {
 }
 
 async function placeOrder() {
+  if (submitting.value) return
+  submitting.value = true
   error.value = ''
   try {
     const order = await account.placeOrder({
@@ -103,9 +106,11 @@ async function placeOrder() {
             }
           : null,
     })
-    router.push(`/siparis/${order.orderNumber}`)
+    await router.push(`/siparis/${order.orderNumber}`)
   } catch (e) {
     error.value = e instanceof Error ? e.message : 'Sipariş oluşturulamadı.'
+  } finally {
+    submitting.value = false
   }
 }
 </script>
@@ -154,7 +159,9 @@ async function placeOrder() {
           <p>Teslimat: {{ form.deliveryType === 'home' ? 'Adrese teslim' : 'Mağazadan teslim' }}</p>
           <p>Ödeme simüle edilir. Gerçek tahsilat yapılmaz.</p>
           <BaseButton type="button" variant="secondary" @click="step = 2">Geri</BaseButton>
-          <BaseButton type="submit">Siparişi Onayla</BaseButton>
+          <BaseButton type="submit" :disabled="submitting">
+            {{ submitting ? 'Sipariş veriliyor…' : 'Siparişi Onayla' }}
+          </BaseButton>
         </div>
         <FormError :message="error" />
       </section>

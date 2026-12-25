@@ -95,3 +95,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Yorumlar Firestore’dan ürüne veya kullanıcıya göre sorgulanır. Gerçek Firebase ile denenmedi.
 - Katalog API’sinin filtre, sıralama ve sayfalama testleri yazıldı.
 - Sipariş özetinde satır toplamı gösterilir.
+- Sipariş kaydedilirken onay düğmesi kapanır.
