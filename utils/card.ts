@@ -6,6 +6,15 @@ export function formatCardNumber(value: string): string {
     .replace(/(\d{4})(?=\d)/g, '$1 ')
 }
 
+/** Son kullanma tarihini yazılırken AA/YY biçimine getirir. */
+export function formatCardExpiry(value: string): string {
+  const digits = value
+    .replace(/^\s*(\d)\s*\//, '0$1/')
+    .replace(/\D/g, '')
+    .slice(0, 4)
+  return digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits
+}
+
 /** Kart numarasını Luhn algoritmasıyla doğrular. */
 export function isValidCardNumber(value: string): boolean {
   const digits = value.replace(/[\s-]/g, '')

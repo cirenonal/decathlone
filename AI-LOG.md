@@ -101,3 +101,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Siparişlerim altındaki siparişte tarih, teslimat ve ürün fiyatları gösterilir.
 - Kategori, spor ve marka sayfaları gerçek adı gösterir.
 - Varsayılan adres işaretli görünür ve değiştirilebilir.
+- Son kullanma tarihi yazılırken AA/YY biçimine getirilir.

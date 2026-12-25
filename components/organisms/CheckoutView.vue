@@ -59,6 +59,13 @@ watch(
   },
   { flush: 'post' },
 )
+watch(
+  () => form.cardExpiry,
+  (value) => {
+    form.cardExpiry = formatCardExpiry(value)
+  },
+  { flush: 'post' },
+)
 
 function nextFromDelivery() {
   error.value = ''
