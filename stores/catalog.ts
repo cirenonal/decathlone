@@ -7,6 +7,11 @@ export const useCatalogStore = defineStore('catalog', {
     sports: [] as Sport[],
     cmsNav: null as Record<string, Array<{ slug: string; title: string }>> | null,
   }),
+  getters: {
+    categoryName: (s) => (slug: string) =>
+      s.categories.flatMap((c) => [c, ...(c.children || [])]).find((c) => c.slug === slug)?.name,
+    sportName: (s) => (slug: string) => s.sports.find((sport) => sport.slug === slug)?.name,
+  },
   actions: {
     async loadNav() {
       const { api } = useApi()

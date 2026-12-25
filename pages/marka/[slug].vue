@@ -1,15 +1,20 @@
 <script setup lang="ts">
+import type { Brand } from '~/types'
+
 const route = useRoute()
 const slug = computed(() => String(route.params.slug || ''))
 const { api } = useApi()
-await useAsyncData(() => `brand-${slug.value}`, () => api(`/catalog/brands/${slug.value}`))
+const { data } = await useAsyncData(() => `brand-${slug.value}`, () =>
+  api<Brand>(`/catalog/brands/${slug.value}`),
+)
+const name = computed(() => data.value?.name || slug.value)
 
 usePageSeo({
-  title: () => `${slug.value} markası`,
-  description: () => `${slug.value} markasına ait ürünler.`,
+  title: () => `${name.value} markası`,
+  description: () => `${name.value} markasına ait ürünler.`,
 })
 </script>
 
 <template>
-  <ProductListView mode="brand" :slug="slug" />
+  <ProductListView mode="brand" :slug="slug" :name="name" />
 </template>

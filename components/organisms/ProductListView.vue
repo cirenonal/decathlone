@@ -9,6 +9,8 @@ import ProductGrid from '~/components/organisms/ProductGrid.vue'
 const props = defineProps({
   mode: { type: String, default: 'all' },
   slug: String,
+  /** Kategori, spor veya markanın görünen adı; yoksa slug yazılır. */
+  name: String,
   q: String,
 })
 
@@ -67,10 +69,9 @@ const title = computed(() => {
       cocuk: 'Çocuk',
       ekipman: 'Ekipmanlar',
     }
-    return map[(props.slug || '') as keyof typeof map] || props.slug
+    return map[(props.slug || '') as keyof typeof map] || props.name || props.slug
   }
-  if (props.mode === 'sport') return props.slug
-  if (props.mode === 'brand') return props.slug
+  if (props.mode === 'sport' || props.mode === 'brand') return props.name || props.slug
   return 'Decathlon Ürünleri'
 })
 
