@@ -21,7 +21,7 @@ const emit = defineEmits<{
         <label>
           Adet
           <select :value="item.quantity" @change="emit('update-qty', Number(($event.target as HTMLSelectElement).value))">
-            <option v-for="n in Math.min(item.stock || 10, 10)" :key="n" :value="n">{{ n }}</option>
+            <option v-for="n in item.stock" :key="n" :value="n">{{ n }}</option>
           </select>
         </label>
         <BaseButton variant="ghost" @click="emit('remove')">Kaldır</BaseButton>

@@ -75,4 +75,8 @@ Firebase bu turda denenmedi; `.env` anahtarları yoktu.
 
 ## 16. Otomatik testler (Claude)
 
-Vitest ile kart kontrolü, sepet, oturum ve sipariş için 36 test yazıldı (`npm test`). Testler demo depoyla çalışır; Firebase ve arayüz testi içermez.
+Vitest ile kart kontrolü, sepet, oturum ve sipariş için testler yazıldı (`npm test`). Testler demo depoyla çalışır; Firebase ve arayüz testi içermez.
+
+## 17. Stok sınırı (Claude)
+
+Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet değişikliği ve sepet birleştirme stokla sınırlanır.

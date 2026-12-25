@@ -54,6 +54,46 @@ describe('sepet', () => {
   })
 })
 
+describe('stok sınırı', () => {
+  it('stok kadar eklemeye izin verir, fazlasını reddeder', async () => {
+    const cart = useCartStore()
+    await cart.addProduct(towel, 11, 5)
+    await expect(cart.addProduct(towel, 11)).rejects.toThrow('Stokta 5 adet var, sepetinizde 5 adet bulunuyor.')
+    expect(cart.itemCount).toBe(5)
+  })
+
+  it('tek seferde stoktan fazla eklemeyi reddeder', async () => {
+    const cart = useCartStore()
+    await expect(cart.addProduct(towel, 11, 6)).rejects.toThrow('Stokta 5 adet var.')
+    expect(cart.items).toHaveLength(0)
+  })
+
+  it('stoku her varyant için ayrı sayar', async () => {
+    const cart = useCartStore()
+    await cart.addProduct(towel, 11, 5)
+    await cart.addProduct(towel, 12, 5)
+    expect(cart.itemCount).toBe(10)
+  })
+
+  it('adet güncellemesini stokla sınırlar', async () => {
+    const cart = useCartStore()
+    await cart.addProduct(towel, 11)
+    await cart.updateQty('1-11', 99)
+    expect(cart.itemCount).toBe(5)
+  })
+
+  it('misafir sepeti birleşirken stoku aşmaz', async () => {
+    const auth = useAuthStore()
+    const cart = useCartStore()
+    await auth.login(demoLogin)
+    await cart.addProduct(towel, 11, 4)
+    await auth.logout()
+    await cart.addProduct(towel, 11, 4)
+    await auth.login(demoLogin)
+    expect(cart.itemCount).toBe(5)
+  })
+})
+
 describe('oturum ve sepet', () => {
   it('girişte misafir sepetini hesaba taşır', async () => {
     const cart = useCartStore()

@@ -11,6 +11,10 @@ function summarize(items: CartItem[]) {
   return { items, itemCount, subtotalKurus, subtotalLabel: formatTry(subtotalKurus) }
 }
 
+function capToStock(quantity: number, stock: number) {
+  return Math.min(quantity, stock)
+}
+
 export const useCartStore = defineStore('cart', {
   state: () => ({
     items: [] as CartItem[],
@@ -43,8 +47,8 @@ export const useCartStore = defineStore('cart', {
       const items = [...base]
       for (const item of extra) {
         const existing = items.find((row) => row.variantId === item.variantId)
-        if (existing) existing.quantity += item.quantity
-        else items.push({ ...item })
+        if (existing) existing.quantity = capToStock(existing.quantity + item.quantity, item.stock)
+        else items.push({ ...item, quantity: capToStock(item.quantity, item.stock) })
       }
       return items
     },
@@ -90,6 +94,14 @@ export const useCartStore = defineStore('cart', {
       if (!variant) throw new Error('Varyant seçin.')
       const items = [...this.items]
       const existing = items.find((item) => item.variantId === variantId)
+      const inCart = existing?.quantity || 0
+      if (inCart + quantity > variant.stock) {
+        throw new Error(
+          inCart
+            ? `Stokta ${variant.stock} adet var, sepetinizde ${inCart} adet bulunuyor.`
+            : `Stokta ${variant.stock} adet var.`,
+        )
+      }
       if (existing) existing.quantity += quantity
       else {
         items.push({
@@ -122,7 +134,7 @@ export const useCartStore = defineStore('cart', {
     },
     async updateQty(id: string, quantity: number) {
       const items = this.items
-        .map((item) => (item.id === id ? { ...item, quantity } : item))
+        .map((item) => (item.id === id ? { ...item, quantity: capToStock(quantity, item.stock) } : item))
         .filter((item) => item.quantity > 0)
       this.apply(items)
       await this.persist(items)
