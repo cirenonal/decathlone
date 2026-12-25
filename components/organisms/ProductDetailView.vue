@@ -22,6 +22,7 @@ const addedFlash = ref(false)
 const openAccordion = ref('description')
 const cart = useCartStore()
 const auth = useAuthStore()
+const favorites = useFavoritesStore()
 
 const selectedVariant = computed(() => {
   if (!product.value) return null
@@ -62,6 +63,8 @@ const installmentLabel = computed(() => {
   if (!p?.priceKurus) return null
   return formatKurus(Math.round(p.priceKurus / 8))
 })
+
+const isFavorite = computed(() => Boolean(product.value && favorites.has(product.value.id)))
 
 const maxQty = computed(() => Math.max(1, selectedVariant.value?.stock || 1))
 
@@ -228,13 +231,18 @@ async function addToCart() {
 }
 
 async function toggleWishlist() {
+  error.value = ''
   if (!auth.isAuthenticated) {
     error.value = 'Favoriler için giriş yapın.'
     return
   }
   if (!product.value) return
-  await useFavoritesStore().toggle(product.value)
-  message.value = 'Favoriler güncellendi.'
+  try {
+    await favorites.toggle(product.value)
+    message.value = isFavorite.value ? 'Favorilere eklendi.' : 'Favorilerden çıkarıldı.'
+  } catch {
+    error.value = 'Favoriler güncellenemedi.'
+  }
 }
 
 function toggleAccordion(id: string) {
@@ -322,13 +330,15 @@ watch(() => props.slug, load)
             <button
               type="button"
               class="buy__wish"
-              aria-label="Favorilere ekle"
+              :class="{ 'buy__wish--active': isFavorite }"
+              :aria-label="isFavorite ? 'Favorilerden çıkar' : 'Favorilere ekle'"
+              :aria-pressed="isFavorite"
               @click="toggleWishlist"
             >
               <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
                 <path
                   d="M12 20s-7-4.35-7-9.2A3.8 3.8 0 0 1 12 7.2a3.8 3.8 0 0 1 7 3.6C19 15.65 12 20 12 20Z"
-                  fill="none"
+                  :fill="isFavorite ? 'currentColor' : 'none'"
                   stroke="currentColor"
                   stroke-width="1.6"
                 />
@@ -679,6 +689,11 @@ watch(() => props.slug, load)
   border-color: var(--color-brand);
   color: var(--color-brand);
   transform: scale(1.06);
+}
+.buy__wish--active,
+.buy__wish--active:hover {
+  border-color: var(--color-deal);
+  color: var(--color-deal);
 }
 .buy__meta {
   margin-top: 8px;

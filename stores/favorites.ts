@@ -51,6 +51,7 @@ export const useFavoritesStore = defineStore('favorites', {
     async toggle(product: Product) {
       const auth = useAuthStore()
       if (!auth.user) throw new Error('Favoriler için giriş yapın.')
+      const previous = this.items
       if (this.has(product.id)) this.items = this.items.filter((i) => i.productId !== product.id)
       else {
         this.items = [
@@ -64,7 +65,12 @@ export const useFavoritesStore = defineStore('favorites', {
           },
         ]
       }
-      await this.persist()
+      try {
+        await this.persist()
+      } catch (error) {
+        this.items = previous
+        throw error
+      }
     },
   },
 })
