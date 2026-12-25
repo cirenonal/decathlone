@@ -170,6 +170,8 @@ export const useAuthStore = defineStore('auth', {
         writeDemoDb(db)
       }
       this.user = null
+      await useCartStore().fetchCart()
+      await useFavoritesStore().fetchFavorites()
     },
     async updateProfile(patch: Partial<UserProfile>) {
       if (!this.user) return
