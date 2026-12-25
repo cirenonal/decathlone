@@ -97,3 +97,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Sipariş özetinde satır toplamı gösterilir.
 - Sipariş kaydedilirken onay düğmesi kapanır.
 - Sipariş yalnızca sahibine açılır.
+- Adres kaydedilince form temizlenir.

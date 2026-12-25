@@ -3,7 +3,7 @@ const ui = useUiStore()
 const account = useAccountStore()
 const { validateField } = useFormValidation()
 const error = ref('')
-const form = reactive({
+const emptyForm = () => ({
   title: 'Ev',
   fullName: '',
   phone: '',
@@ -12,6 +12,7 @@ const form = reactive({
   line1: '',
   isDefault: true,
 })
+const form = reactive(emptyForm())
 
 async function save() {
   error.value =
@@ -22,6 +23,7 @@ async function save() {
     validateField(form.line1, { required: true }, 'Adres')
   if (error.value) return
   await account.saveAddress(form)
+  Object.assign(form, emptyForm())
   ui.addressModalOpen = false
 }
 </script>
