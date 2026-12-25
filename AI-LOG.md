@@ -103,3 +103,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Varsayılan adres işaretli görünür ve değiştirilebilir.
 - Son kullanma tarihi yazılırken AA/YY biçimine getirilir.
 - Kullanılmayan `addItem` silindi.
+- GitHub Actions her gönderimde tip denetimini ve testleri çalıştırır. GitHub üzerinde henüz denenmedi.
