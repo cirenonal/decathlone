@@ -98,3 +98,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Sipariş kaydedilirken onay düğmesi kapanır.
 - Sipariş yalnızca sahibine açılır.
 - Adres kaydedilince form temizlenir.
+- Siparişlerim altındaki siparişte tarih, teslimat ve ürün fiyatları gösterilir.

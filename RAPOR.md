@@ -10,7 +10,7 @@
 | --- | --- |
 | Sayfalar | 43 Nuxt sayfası (404, canlı `/lp/i`, `/help/app/home`, `/r/...` dahil) |
 | Layout | `default`, `auth`, `checkout`, `account` |
-| Atom / molecule / organism | 17 / 17 / 43 |
+| Atom / molecule / organism | 17 / 17 / 44 |
 | Store | auth, cart, favorites, catalog, ui, account |
 | Composable | useApi, useAuth, useCart, useProducts, useDebounce, useFormValidation, useToast, usePageSeo |
 | Middleware | auth, guest, cart-not-empty |

@@ -74,7 +74,7 @@ Anahtarlar boşsa uygulama yerel demo depoyu kullanır. Demo hesap: `demo@decath
 
 Katalog: 4196 ürün, 575 kategori, 122 marka, 182 spor. Ürün görselleri `public/images/catalog/` altındadır.
 
-Bileşen sayıları: 17 atom, 17 molecule, 43 organism. Store: auth, cart, favorites, catalog, ui, account. Composable: `useApi`, `useAuth`, `useCart`, `useProducts`, `useDebounce`, `useFormValidation`, `useToast`, `usePageSeo`.
+Bileşen sayıları: 17 atom, 17 molecule, 44 organism. Store: auth, cart, favorites, catalog, ui, account. Composable: `useApi`, `useAuth`, `useCart`, `useProducts`, `useDebounce`, `useFormValidation`, `useToast`, `usePageSeo`.
 
 ## Sayfalar
 

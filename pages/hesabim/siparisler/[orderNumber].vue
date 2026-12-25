@@ -10,5 +10,5 @@ usePageSeo({
 </script>
 
 <template>
-  <OrderSuccessView :order-number="orderNumber" />
+  <OrderDetailView :order-number="orderNumber" />
 </template>
