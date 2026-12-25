@@ -72,3 +72,7 @@ Firebase bu turda denenmedi; `.env` anahtarları yoktu.
 - Firebase giriş, kayıt ve şifre sıfırlama hataları Türkçe gösterilir (`utils/authError.ts`). Gerçek Firebase ile denenmedi.
 - Ödemede kart numarası (Luhn), son kullanma tarihi ve CVC doğrulanır (`utils/card.ts`).
 - Ürün sayfasındaki favori düğmesi seçili durumu gösterir; kayıt başarısız olursa eski haline döner.
+
+## 16. Otomatik testler (Claude)
+
+Vitest ile kart kontrolü, sepet, oturum ve sipariş için 36 test yazıldı (`npm test`). Testler demo depoyla çalışır; Firebase ve arayüz testi içermez.

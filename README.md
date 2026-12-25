@@ -33,6 +33,7 @@ Anahtarlar boşsa uygulama yerel demo depoyu kullanır. Demo hesap: `demo@decath
 | `npm run dev` | API + Nuxt |
 | `npm run api` | Yalnızca katalog API |
 | `npm run typecheck` | `nuxt typecheck` |
+| `npm test` | Kart, sepet ve sipariş testleri (Vitest) |
 | `npm run build` | Üretim derlemesi (API’yi geçici başlatır) |
 | `npm run generate` | Statik üretim (API’yi geçici başlatır) |
 
@@ -52,6 +53,7 @@ Anahtarlar boşsa uygulama yerel demo depoyu kullanır. Demo hesap: `demo@decath
 ├── scripts/
 ├── server-api/           # Express JSON katalog
 ├── stores/
+├── tests/                # Vitest; demo depoyla çalışır
 ├── types/
 ├── utils/
 ├── firestore.rules
