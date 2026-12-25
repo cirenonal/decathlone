@@ -21,7 +21,7 @@ onMounted(async () => {
       <ul class="list">
         <li v-for="o in account.orders" :key="o.id">
           <NuxtLink :to="`/hesabim/siparisler/${o.orderNumber}`">
-            {{ o.orderNumber }} — {{ o.totalLabel }} — {{ o.status }}
+            {{ o.orderNumber }} — {{ o.totalLabel }} — {{ orderStatusLabel(o.status) }}
           </NuxtLink>
         </li>
       </ul>

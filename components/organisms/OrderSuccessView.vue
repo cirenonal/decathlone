@@ -31,7 +31,7 @@ watch(
     <PageState :loading="loading" :error="loadError" :empty="!order" empty-title="Sipariş bulunamadı.">
       <div v-if="order" class="card">
         <p>Sipariş no: <strong>{{ order.orderNumber }}</strong></p>
-        <p>Durum: {{ order.status }}</p>
+        <p>Durum: {{ orderStatusLabel(order.status) }}</p>
         <p>Toplam: {{ order.totalLabel }}</p>
         <ul>
           <li v-for="(item, i) in order.items" :key="i">
