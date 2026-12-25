@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isValidCardCvc, isValidCardExpiry, isValidCardNumber } from '~/utils/card'
+import { formatCardNumber, isValidCardCvc, isValidCardExpiry, isValidCardNumber } from '~/utils/card'
 
 describe('kart numarası', () => {
   it.each(['4242424242424242', '4242 4242 4242 4242', '4242-4242-4242-4242', '378282246310005'])(
@@ -11,6 +11,17 @@ describe('kart numarası', () => {
     'geçersiz numarayı reddeder: "%s"',
     (value) => expect(isValidCardNumber(value)).toBe(false),
   )
+})
+
+describe('kart numarası biçimi', () => {
+  it.each([
+    ['', ''],
+    ['4242', '4242'],
+    ['42424', '4242 4'],
+    ['4242424242424242', '4242 4242 4242 4242'],
+    ['4242-4242 abc', '4242 4242'],
+    ['1'.repeat(25), '1111 1111 1111 1111 111'],
+  ])('"%s" → "%s"', (value, expected) => expect(formatCardNumber(value)).toBe(expected))
 })
 
 describe('son kullanma tarihi', () => {

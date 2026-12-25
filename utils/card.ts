@@ -1,3 +1,11 @@
+/** Rakam dışındakileri atar ve numarayı dörderli gruplara ayırır. */
+export function formatCardNumber(value: string): string {
+  return value
+    .replace(/\D/g, '')
+    .slice(0, 19)
+    .replace(/(\d{4})(?=\d)/g, '$1 ')
+}
+
 /** Kart numarasını Luhn algoritmasıyla doğrular. */
 export function isValidCardNumber(value: string): boolean {
   const digits = value.replace(/[\s-]/g, '')

@@ -50,6 +50,15 @@ onMounted(async () => {
   }
 })
 
+// 'post': girilen metin önce ekrana yazılır, sonra biçimlenir; böylece harfler de kutudan silinir.
+watch(
+  () => form.cardNumber,
+  (value) => {
+    form.cardNumber = formatCardNumber(value)
+  },
+  { flush: 'post' },
+)
+
 function nextFromDelivery() {
   error.value = ''
   if (form.deliveryType === 'home') {
