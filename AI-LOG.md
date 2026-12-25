@@ -87,3 +87,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Siparişler en yeniden eskiye sıralanır.
 - Sepet ve siparişteki alt çizgili renk adları düzeltildi.
 - Ürün sayfasındaki kategori bağlantısı kategori sayfasını açar.
+- Ürün kartlarına favori düğmesi eklendi; giriş yapılmamışsa giriş penceresi açılır.

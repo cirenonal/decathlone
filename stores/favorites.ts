@@ -48,7 +48,7 @@ export const useFavoritesStore = defineStore('favorites', {
     has(productId: number) {
       return this.items.some((item) => item.productId === productId)
     },
-    async toggle(product: Product) {
+    async toggle(product: Pick<Product, 'id' | 'slug' | 'name' | 'imageUrl' | 'priceLabel'>) {
       const auth = useAuthStore()
       if (!auth.user) throw new Error('Favoriler için giriş yapın.')
       const previous = this.items

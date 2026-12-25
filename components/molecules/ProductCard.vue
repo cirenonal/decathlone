@@ -7,8 +7,9 @@ defineProps({
   product: { type: Object, required: true },
   /** Live shoppable-media tiles: image + title + price only */
   compact: { type: Boolean, default: false },
+  favorite: { type: Boolean, default: false },
 })
-const emit = defineEmits<{ 'quick-view': [slug: string] }>()
+const emit = defineEmits<{ 'quick-view': [slug: string]; 'toggle-favorite': [] }>()
 </script>
 
 <template>
@@ -34,6 +35,24 @@ const emit = defineEmits<{ 'quick-view': [slug: string] }>()
         <p v-if="!compact && product.freeStorePickup" class="card__perk">Mağazadan Ücretsiz Teslimat</p>
       </div>
     </NuxtLink>
+    <button
+      v-if="!compact"
+      type="button"
+      class="card__favorite"
+      :class="{ 'card__favorite--active': favorite }"
+      :aria-label="`${product.name}: ${favorite ? 'favorilerden çıkar' : 'favorilere ekle'}`"
+      :aria-pressed="favorite"
+      @click="emit('toggle-favorite')"
+    >
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+        <path
+          d="M12 20s-7-4.35-7-9.2A3.8 3.8 0 0 1 12 7.2a3.8 3.8 0 0 1 7 3.6C19 15.65 12 20 12 20Z"
+          :fill="favorite ? 'currentColor' : 'none'"
+          stroke="currentColor"
+          stroke-width="1.6"
+        />
+      </svg>
+    </button>
     <button
       v-if="!compact"
       type="button"
@@ -115,6 +134,24 @@ const emit = defineEmits<{ 'quick-view': [slug: string] }>()
 .card--compact .card__body {
   padding-top: 8px;
   gap: 2px;
+}
+.card__favorite {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+.card__favorite--active {
+  color: var(--color-deal);
 }
 .card__quick {
   display: block;

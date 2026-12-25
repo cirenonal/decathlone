@@ -14,6 +14,7 @@ defineProps({
   columns: { type: Number, default: 4 },
 })
 const ui = useUiStore()
+const { isFavorite, toggleFavorite } = useFavorites()
 </script>
 
 <template>
@@ -28,6 +29,8 @@ const ui = useUiStore()
         v-for="p in products"
         :key="p.id"
         :product="p"
+        :favorite="isFavorite(p.id)"
+        @toggle-favorite="toggleFavorite(p)"
         @quick-view="ui.quickViewSlug = $event"
       />
     </div>

@@ -7,6 +7,8 @@ defineProps({
   title: String,
 })
 
+const { isFavorite, toggleFavorite } = useFavorites()
+
 const scroller = ref<HTMLElement | null>(null)
 const scrollbar = ref<HTMLElement | null>(null)
 const canPrev = ref(false)
@@ -236,7 +238,12 @@ const thumbStyle = computed(() => ({
       @click.capture="onTrackClickCapture"
     >
       <article v-for="p in products" :key="p.id" class="shelf__slide">
-        <ProductCard :product="p" @quick-view="useUiStore().quickViewSlug = $event" />
+        <ProductCard
+          :product="p"
+          :favorite="isFavorite(p.id)"
+          @toggle-favorite="toggleFavorite(p)"
+          @quick-view="useUiStore().quickViewSlug = $event"
+        />
       </article>
     </div>
 
