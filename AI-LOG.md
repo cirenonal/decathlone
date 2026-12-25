@@ -102,3 +102,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 - Kategori, spor ve marka sayfaları gerçek adı gösterir.
 - Varsayılan adres işaretli görünür ve değiştirilebilir.
 - Son kullanma tarihi yazılırken AA/YY biçimine getirilir.
+- Kullanılmayan `addItem` silindi.

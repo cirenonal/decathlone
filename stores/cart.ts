@@ -123,15 +123,6 @@ export const useCartStore = defineStore('cart', {
       this.apply(items)
       await this.persist(items)
     },
-    async addItem(variantId: number, quantity = 1) {
-      const { api } = useApi()
-      const product = this.items.find((i) => i.variantId === variantId)
-      if (product) {
-        await this.updateQty(product.id, product.quantity + quantity)
-        return
-      }
-      throw new Error('Ürün sepete eklenemedi.')
-    },
     async updateQty(id: string, quantity: number) {
       const items = this.items
         .map((item) => (item.id === id ? { ...item, quantity: capToStock(quantity, item.stock) } : item))
