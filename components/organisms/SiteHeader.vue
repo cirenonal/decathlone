@@ -516,10 +516,17 @@ onBeforeUnmount(() => {
 }
 @media (max-width: 760px) {
   .header__main {
-    grid-template-columns: auto auto auto;
-    justify-content: space-between;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    height: auto;
+    padding-block: 12px;
+  }
+  .util {
+    width: 40px;
+    height: 40px;
   }
   .header__search {
+    order: 1;
     grid-column: 1 / -1;
     justify-self: stretch;
     max-width: none;
