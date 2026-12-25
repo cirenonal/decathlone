@@ -81,8 +81,9 @@ export const useCartStore = defineStore('cart', {
       const merged = this.mergeItems(this.items, guestItems)
       this.apply(merged)
       await this.persist(merged)
-      db.carts.guest = []
-      writeDemoDb(db)
+      const fresh = readDemoDb()
+      fresh.carts.guest = []
+      writeDemoDb(fresh)
     },
     async addProduct(product: ProductDetail, variantId: number, quantity = 1) {
       const variant = product.variants.find((v) => v.id === variantId)
