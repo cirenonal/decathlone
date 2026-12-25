@@ -38,6 +38,7 @@ async function save() {
       <FormField label="Şehir"><BaseInput v-model="form.city" /></FormField>
       <FormField label="İlçe"><BaseInput v-model="form.district" /></FormField>
       <FormField label="Adres"><BaseInput v-model="form.line1" /></FormField>
+      <BaseCheckbox v-model="form.isDefault">Varsayılan adresim olsun</BaseCheckbox>
       <FormError :message="error" />
       <BaseButton type="submit">Kaydet</BaseButton>
     </form>

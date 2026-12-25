@@ -27,7 +27,11 @@ onMounted(async () => {
     >
       <ul class="list">
         <li v-for="a in account.addresses" :key="a.id">
-          <AddressCard :address="a" @remove="account.removeAddress(a.id)" />
+          <AddressCard
+            :address="a"
+            @make-default="account.saveAddress({ ...a, isDefault: true })"
+            @remove="account.removeAddress(a.id)"
+          />
         </li>
       </ul>
     </PageState>
