@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { afterEach, describe, expect, it, vi } from 'vitest'
 import { useAccountStore } from '~/stores/account'
 import { useAuthStore } from '~/stores/auth'
 import { useCartStore } from '~/stores/cart'
@@ -19,7 +19,24 @@ const payload = {
   },
 }
 
+afterEach(() => vi.useRealTimers())
+
 describe('sipariş', () => {
+  it('en yeni siparişi en üstte listeler', async () => {
+    vi.useFakeTimers()
+    await useAuthStore().login(demoLogin)
+    const cart = useCartStore()
+    const account = useAccountStore()
+    vi.setSystemTime(new Date('2026-01-01T10:00:00Z'))
+    await cart.addProduct(towel, 11)
+    const older = await account.placeOrder(payload)
+    vi.setSystemTime(new Date('2026-02-01T10:00:00Z'))
+    await cart.addProduct(towel, 11)
+    const newer = await account.placeOrder(payload)
+    await account.fetchOrders()
+    expect(account.orders.map((o) => o.orderNumber)).toEqual([newer.orderNumber, older.orderNumber])
+  })
+
   it('sepetten sipariş oluşturur ve sepeti boşaltır', async () => {
     await useAuthStore().login(demoLogin)
     const cart = useCartStore()

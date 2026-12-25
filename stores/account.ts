@@ -6,6 +6,10 @@ import { formatTry } from '~/utils/money'
 import { useAuthStore } from '~/stores/auth'
 import { useCartStore } from '~/stores/cart'
 
+function newestFirst(orders: Order[]) {
+  return [...orders].sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+}
+
 export const useAccountStore = defineStore('account', {
   state: () => ({
     addresses: [] as Address[],
@@ -78,10 +82,10 @@ export const useAccountStore = defineStore('account', {
       if ($firebaseEnabled && $firestore) {
         const q = query(collection($firestore, 'orders'), where('userId', '==', auth.user.uid))
         const snap = await getDocs(q)
-        this.orders = snap.docs.map((d) => d.data() as Order)
+        this.orders = newestFirst(snap.docs.map((d) => d.data() as Order))
         return
       }
-      this.orders = readDemoDb().orders.filter((o) => o.userId === auth.user?.uid)
+      this.orders = newestFirst(readDemoDb().orders.filter((o) => o.userId === auth.user?.uid))
     },
     async getOrder(orderNumber: string) {
       await this.fetchOrders()

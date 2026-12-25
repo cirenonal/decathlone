@@ -84,3 +84,4 @@ Sepetteki adet artık varyantın stokunu geçemez: fazla ekleme reddedilir, adet
 ## 18. İyileştirmeler (Claude)
 
 - Yeni varsayılan adres eskisinin yerini alır.
+- Siparişler en yeniden eskiye sıralanır.
