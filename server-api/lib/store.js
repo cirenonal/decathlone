@@ -8,13 +8,23 @@ function readJson(name) {
   return JSON.parse(readFileSync(join(dataDir, name), 'utf8'))
 }
 
-export const products = readJson('products.json')
+// Kaynak veride bazı adların başında/sonunda boşluk veya satır sonu var; SSR ile istemci metni uyuşsun diye temizlenir.
+function trimNames(rows) {
+  return (rows || []).map((row) => (typeof row.name === 'string' ? { ...row, name: row.name.trim() } : row))
+}
+
+export const products = trimNames(readJson('products.json'))
 export const categories = readJson('categories.json')
 export const brands = readJson('brands.json')
-export const sports = readJson('sports.json')
+export const sports = trimNames(readJson('sports.json'))
 export const stores = readJson('stores.json')
 export const cmsPages = readJson('cms.json')
-export const dealsFacets = readJson('deals-facets.json')
+export const dealsFacets = Object.fromEntries(
+  Object.entries(readJson('deals-facets.json')).map(([key, value]) => [
+    key,
+    Array.isArray(value) ? trimNames(value) : value,
+  ]),
+)
 export const home = readJson('home.json')
 export const campaigns = readJson('campaigns.json')
 export const banners = readJson('banners.json')
