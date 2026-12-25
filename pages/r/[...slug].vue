@@ -7,6 +7,7 @@ const segments = computed(() => {
   return Array.isArray(raw) ? raw : [String(raw || '')]
 })
 const productSlug = computed(() => segments.value.find(Boolean) || '')
+if (!productSlug.value) throw createError({ statusCode: 404, statusMessage: 'Sayfa bulunamadı', fatal: true })
 const { api } = useApi()
 const { data, error } = await useAsyncData(() => `reviews-${productSlug.value}`, () =>
   api<ProductDetail>(`/catalog/products/${productSlug.value}`),
