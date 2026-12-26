@@ -40,6 +40,12 @@ Genel sayfalar title, description, Open Graph ve Twitter kartı üretir. Veri ç
 - Firebase: e-posta/şifre girişi çalıştı. Profil, sepet, favori, adres, sipariş ve yorum Firestore’a yazıldı ve sayfa yenilemesinden sonra durdu.
 - Tablet: 768 ve 1024 genişlikte yatay taşma yok; 1100 px altında hamburger menü; 768’de 2 sütun PLP ve mobil filtre; 1024’te 3 sütun PLP, istiflenmiş filtre ve tek sütun hesap düzeni
 
+## Katkılar ve kaynak
+
+- İlk 12 commit, projenin üzerine kurulduğu önceki depodan gelir. Yazar bilgisi git geçmişindedir.
+- Sonraki commitler Ceren Önal ([cirenonal](https://github.com/cirenonal)) adına kayıtlıdır: hata düzeltmeleri, yeni özellikler, otomatik testler ve GitHub Actions. Bu commitlerdeki kodu yapay zekâ aracı Claude yazdı; commitlerde `Co-Authored-By: Claude` satırı bulunur.
+- Yapay zekâ ile yapılan işlerin ayrıntısı `AI-LOG.md` dosyasındadır.
+
 ## Bilinen sınırlar
 
 1. Git geçmişi 50 commit'in altındadır. PDF 50+ commit ister.

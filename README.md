@@ -140,6 +140,12 @@ Pencereler: mini sepet, mobil menü, mobil filtre, adres modalı, giriş modalı
 - Klon içi bağlantılar iç rotada kalır
 - json-server, SQLite ve PostgreSQL katalog/kullanıcı deposu olarak kullanılmaz
 
+## Katkılar ve kaynak
+
+- İlk 12 commit, projenin üzerine kurulduğu önceki depodan gelir. Yazar bilgisi git geçmişindedir.
+- Sonraki commitler Ceren Önal ([cirenonal](https://github.com/cirenonal)) adına kayıtlıdır: hata düzeltmeleri, yeni özellikler, otomatik testler ve GitHub Actions. Bu commitlerdeki kodu yapay zekâ aracı Claude yazdı; commitlerde `Co-Authored-By: Claude` satırı bulunur.
+- Yapay zekâ ile yapılan işlerin ayrıntısı `AI-LOG.md` dosyasındadır.
+
 ## Bilinen eksikler
 
 1. Git geçmişi 50 commit'in altındadır. PDF 50+ commit ister.
